@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "Wrapped Media",
+    "slug": "wrapped-media-driver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "wrapped-media",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.wrappedmedia.driver",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Wrapped Media needs your location to track your driving sessions and measure ad impressions.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Wrapped Media tracks your location in the background so we can accurately log your driving sessions even when the app is minimized.",
+        "NSLocationAlwaysUsageDescription": "Wrapped Media tracks your location in the background so we can accurately log your driving sessions.",
+        "NSCameraUsageDescription": "Wrapped Media needs camera access to capture photos of your wrapped vehicle.",
+        "NSPhotoLibraryUsageDescription": "Wrapped Media needs photo library access to upload your vehicle photos.",
+        "UIBackgroundModes": ["location", "fetch"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#0A0A0B"
+      },
+      "package": "com.wrappedmedia.driver",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Wrapped Media tracks your location to log driving sessions.",
+          "locationAlwaysPermission": "Wrapped Media tracks your background location during active driving sessions.",
+          "locationWhenInUsePermission": "Wrapped Media needs location access to track your driving session.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Wrapped Media needs camera access to photograph your wrapped vehicle."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Wrapped Media needs photo access to upload your vehicle photos."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "supabaseUrl": "YOUR_SUPABASE_URL",
+      "supabaseAnonKey": "YOUR_SUPABASE_ANON_KEY",
+      "impressionsPerKm": 1000,
+      "eas": {
+        "projectId": "your-eas-project-id"
+      }
+    }
+  }
+}
